@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 def request_api_data(extra_params: dict[str, str]) -> QueryResponse:
-    """Make a request to the API, and return the JSON response."""  # ruff:ignore[docstring-missing-returns]
+    """Make a request to the API, and return the JSON response."""  # ruff:ignore[missing-docstring-returns-section]
     url = "https://www.marktplaats.nl/lrp/api/search"
     params = {
         "limit": "1",
@@ -24,7 +24,7 @@ def request_api_data(extra_params: dict[str, str]) -> QueryResponse:
 
 
 def main() -> None:
-    """Save all L1 and L2 categories to JSON files."""  # ruff:ignore[docstring-missing-exception]
+    """Save all L1 and L2 categories to JSON files."""  # ruff:ignore[undocumented-raised-exception]
     print("Finding L1 categories... ", end="", flush=True)
     l1_categories = {}
 

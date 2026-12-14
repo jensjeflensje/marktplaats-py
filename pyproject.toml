@@ -47,20 +47,20 @@ lint.select = [
     "call-datetime-today", # Useful outside of timezones
 ]
 lint.ignore = [
-    "CPY",                               # No copyright statements
-    "D1",                                # Docstrings should not be enforced by default
-    "DTZ",                               # (project) We use naive timezones everywhere TODO: maybe this should be looked at
-    "incorrect-blank-line-before-class", # Choose D203 or D211
-    "missing-trailing-comma",            # Conflict with formatter
-    "multi-line-summary-first-line",     # Choose D212 or D213
-    "suspicious-subprocess-import",      # Uses of subprocess are rejected, no need to reject the imports as well
+    "CPY",                                          # No copyright statements
+    "D1",                                           # Docstrings should not be enforced by default
+    "DTZ",                                          # (project) We use naive timezones everywhere TODO: maybe this should be looked at
+    "incorrect-blank-line-before-class-docstring",  # Choose D203 or D211
+    "missing-trailing-comma",                       # Conflict with formatter
+    "multiline-docstring-summary-on-separate-line", # Choose D212 or D213
+    "suspicious-subprocess-import",                 # Uses of subprocess are rejected, no need to reject the imports as well
 ]
 lint.per-file-ignores."scripts/**/*.py" = [
     "assert",                               # We assume we don't run scripts with -O
     "banned-api",                           # The banned APIs only apply to marktplaats itself
     "implicit-namespace-package",           # `scripts` is not a package
     "print",                                # We can print in scripts
-    "raise-vanilla-class",                  # In scripts, we throw `Exception` to just crash.
+    "raise-exception-or-base-exception",    # In scripts, we throw `Exception` to just crash.
     "start-process-with-partial-path",      # Partial executable path
     "subprocess-without-shell-equals-true", # Use of subprocess
 ]
