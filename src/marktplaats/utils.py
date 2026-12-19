@@ -35,7 +35,7 @@ def get_request(  # type: ignore[explicit-any] # This is Any to avoid replicatin
     )
 
 
-class MessageObjectException(Exception, ABC):  # ruff:ignore[error-suffix-on-exception-name] this is a base class, not an error itself
+class MessageObjectException(Exception, ABC):  # ruff:ignore[exception-class-without-error-suffix] this is a base class, not an error itself
     def __init__(self, msg: str, obj: object) -> None:
         super().__init__(msg, obj)
         self.msg = msg
