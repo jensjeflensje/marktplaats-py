@@ -145,7 +145,7 @@ class SearchQuery:
     Raises a requests.HTTPError if the request fails.
     """
 
-    def __init__(  # ruff:ignore[too-many-parameters, complex-structure] too many arguments, too complex
+    def __init__(  # ruff:ignore[too-many-parameters, complex-structure]
         self,
         query: str = "",
         *,
