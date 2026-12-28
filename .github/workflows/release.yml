@@ -50,7 +50,7 @@ jobs:
           persist-credentials: false
 
       - name: Create release
-        run: gh release create "${tag}"
+        run: gh release create "${tag}" --title "${tag}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ github.ref_name }}
