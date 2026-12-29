@@ -19,13 +19,13 @@ repos:
       - id: destroyed-symlinks
       - id: detect-private-key
       - id: end-of-file-fixer
-        exclude: ^src/marktplaats/.*.json
+        exclude: ^src/marktplaats/.*\.json
       - id: mixed-line-ending
         args: [--fix=lf]
       - id: fix-byte-order-marker
       - id: name-tests-test
         args: [--pytest-test-first]
-        exclude: ^tests/utils.py$
+        exclude: ^tests/utils\.py$
       #      - id: no-commit-to-branch
       - id: trailing-whitespace
       # Python
