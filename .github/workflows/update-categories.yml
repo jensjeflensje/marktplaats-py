@@ -5,15 +5,22 @@ on:
     - cron: 0 4 * * 1
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   update-categories:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # (read) actions/checkout, (write) git push
+      pull-requests: write # gh pr create
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -26,7 +33,7 @@ jobs:
       - name: Run gen_categories_readme.py
         run: uv run python -m scripts.gen_categories_readme
 
-      - name: Create Pull Request
+      - name: Create or update Pull Request
         run: |
           branch_name="update-categories"
           commit_msg="Update categories"
@@ -36,10 +43,11 @@ jobs:
           git switch --create "$branch_name"
           git add .
           git commit -m "$commit_msg" || exit 0
-          git remote set-url origin "https://x-access-token:$GH_TOKEN@github.com/$repository"
+          gh auth setup-git
           git push -u origin "$branch_name" --force
 
-          gh pr create --title "$commit_msg" --body "$body"
+          if [ -z "$(gh pr list --head "$branch_name" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --title "$commit_msg" --body "$body"
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
